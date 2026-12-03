@@ -220,6 +220,12 @@ result untrustworthy.
 scan, read the output. Predicting correctly costs a minute; predicting wrongly
 and skipping costs the engagement.
 
+**Argue the opposite before you commit a verdict.** Before you mark a finding
+`CONFIRMED`, or declare a surface `RULED OUT`/exhausted, state the case against
+yourself along five axes — reachability, preconditions, reproducibility, scope,
+impact. A single failed request does not prove a thing absent; a single success
+you cannot reproduce is a `LEAD`, not a `CONFIRMED`.
+
 **Log the near-miss.** If you tried something that worked but ordinary
 enumeration would *not* have surfaced, that is a finding about the methodology,
 not about the box. Record it as a gap and fix the methodology — the enumeration
@@ -276,7 +282,9 @@ Started: <UTC timestamp>
 | 80/web | CVEs for Apache 2.4.41 | RULED OUT | no CVE matches the pinned version |
 ```
 
-Status values: `CONFIRMED` (proven), `LEAD` (worth chasing), `PARKED`
+Status values: `CONFIRMED` (proven — name the evidence file *and* the line of
+output that proves it; if you cannot cite the proving line it is a `LEAD`),
+`LEAD` (worth chasing), `PARKED`
 (time-boxed out), `DEAD` (ruled out — record why, it stops you re-testing it).
 
 **Coverage records what you swept, including what came back empty.** A surface
