@@ -187,6 +187,9 @@ If the app is clearly PHP/ASPX/etc., set `-x` to that extension plus `bak`,
 `old`, `txt`, `zip`. Filter noise by size or status once you see the pattern
 (`-S <size>` / `-C 404,403`).
 
+A fuzz run that returns nothing is a `CLEAR` row in `## Coverage`, citing the
+wordlist and the hit count — not a silence you leave unrecorded.
+
 ## Vhost fuzzing
 
 ```bash

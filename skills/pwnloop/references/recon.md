@@ -112,6 +112,10 @@ pwnloop x "searchsploit -m <path>"       # copy a PoC into the working directory
 Version-based exploits are only worth chasing when the version is precise and
 the exploit is remote-unauthenticated. A vague banner is a `LEAD`, not a plan.
 
+Record each surface you sweep — including the ones that come back empty — as a
+row in the ledger's `## Coverage` table. An unexamined port and a clean one must
+not look alike.
+
 ## Quick triage table
 
 | Open | First move |
