@@ -20,11 +20,33 @@ Engagements are expected to change the methodology (see `memory/patterns.md`),
 so minor releases are the normal cadence. An entry that says only "ran a box"
 does not belong here — what belongs is what the run *changed*.
 
+## [1.27.1] — 2026-12-03
+
+Count reconciliation against the platform, and the rooted single machines that
+had no public page now have one.
+
+- **Rooted roster** (`writeups/README.md`): a new *Rooted, write-up not yet
+  published* section lists the 11 single machines rooted but not yet written up —
+  six **retired** (chain publishable, pending) and five **active** (named and
+  counted, no write-up until they retire). The published table stays at 94; the
+  single-machine roster is now visible in full at 105.
+- **Count restated**: the repository's headline is **108 rooted** — 105 single
+  machines plus the three hosts of the **Puppet** HTB Mini Pro Lab already
+  recorded in `labs.md` (3/3 owned, `HTBCERT-0398EDB2AC`). No new machine was
+  rooted for this entry; the figure reconciles what was already recorded in two
+  places against the platform's own completed-machines list, which was walked
+  page by page to confirm 105.
+- **Label fix**: the box the 1.27.0 entry listed as *airsnacks* is **DutyBound** —
+  the ledger had recorded it under a different name, but the captured flags are
+  identical. The name is corrected in that entry and in the roster.
+
+This release was audited (`pwnloop audit`) before tagging.
+
 ## [1.27.0] — 2026-12-03
 
 Five machines rooted since the milestone enter the count, and methodology
 write-backs land. The rooted-machines metric moves **100 → 105**; `chains` stays
-at **94**. The new roots are **BlockBlock** (published last cycle), **airsnacks**,
+at **94**. The new roots are **BlockBlock** (published last cycle), **DutyBound**,
 **stream**, **management**, and **cohort**. The last four are **active / not yet
 retired**, so each is **named and counted but gets no published write-up** until it
 retires — the published-chain count is unchanged because none of the four is

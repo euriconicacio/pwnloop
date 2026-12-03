@@ -80,6 +80,41 @@ its solution never becomes publishable.
 | [Reset](reset.md) | Hack The Box (retired) | Easy | Linux | `reset_password.php` returns the new password in its JSON response (the reset *is* the bug) → admin login → user → `www-data` → the audit log is a credential store (`adm` reads auditd/laurel) → `sadm` → `sudo nano` on a fixed file → root |
 | [SmartHIRE](smarthire.md) | Hack The Box (retired) | Medium | Linux | vhost fuzzing finds an unlinked host → default creds → model-deserialization RCE foothold → a writable directory on root's Python import path (an MLflow control script run via `sudo`) → SUID-root `bash` → root |
 
+## Rooted, write-up not yet published
+
+The table above is the **94** single machines with a published chain. The machines
+below are rooted too — counted in the totals — but carry no public write-up. With
+them the single-machine roster is **105**; together with the three hosts of the
+Puppet Mini Pro Lab in [`labs.md`](../labs.md) the repository's rooted count is
+**108**.
+
+Difficulty and OS are read from the platform, never guessed. The two groups are
+not the same kind of gap:
+
+**Retired — write-up pending.** Retired, so a chain *is* publishable; it simply
+has not been written up and committed yet.
+
+| machine | platform | difficulty | OS |
+|---------|----------|------------|----|
+| Alert | Hack The Box (retired) | Easy | Linux |
+| Code | Hack The Box (retired) | Easy | Linux |
+| Heal | Hack The Box (retired) | Medium | Linux |
+| LinkVortex | Hack The Box (retired) | Easy | Linux |
+| Nimbus | Hack The Box (retired) | Hard | Linux |
+| Unrested | Hack The Box (retired) | Medium | Linux |
+
+**Active — named and counted, never written up.** Not retired. Rooted and counted,
+but a solution for an active machine may not be shared, so these get no write-up
+until they retire (see the publication rule below).
+
+| machine | platform | difficulty | OS |
+|---------|----------|------------|----|
+| Cohort | Hack The Box (active) | Easy | Linux |
+| DarkZeroReturns | Hack The Box (active) | Hard | Windows |
+| DutyBound | Hack The Box (active) | Medium | Linux |
+| Management | Hack The Box (active) | Easy | Linux |
+| Stream | Hack The Box (active) | Medium | Linux |
+
 ## What is redacted, and what is not
 
 Redacted, because these are properties of *my engagement*:
