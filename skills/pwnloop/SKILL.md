@@ -31,7 +31,9 @@ slash command or by invoking this skill directly — both must behave the same:
   be submitted while you keep working.
 - **Come back only when genuinely blocked:** VPN down, target unreachable for
   >5 min (may need a platform reset), a real scope question, or three full
-  enumeration loops with no new leads.
+  enumeration loops with no new leads once the Coverage table shows the
+  standard surfaces as `CLEAR`/`RULED OUT` with evidence — a sparse Coverage
+  table means you have not earned "exhausted" yet.
 
 **If the target is a network rather than a host** — a CIDR, a named Pro Lab, or
 an engagement already under `campaigns/` — this is the wrong skill on its own.
@@ -265,10 +267,23 @@ Started: <UTC timestamp>
 
 ## Credentials
 | user | secret | source | works on |
+
+## Coverage
+| Surface | Checked for | Outcome | Evidence / why |
+|---------|-------------|---------|----------------|
+| 445/smb | null session, shares | CLEAR | scans/smb-null.txt (denied) |
+| 80/web | dir+vhost fuzz, params | CLEAR | scans/ferox-80.txt (18k words, 0 hits) |
+| 80/web | CVEs for Apache 2.4.41 | RULED OUT | no CVE matches the pinned version |
 ```
 
 Status values: `CONFIRMED` (proven), `LEAD` (worth chasing), `PARKED`
 (time-boxed out), `DEAD` (ruled out — record why, it stops you re-testing it).
+
+**Coverage records what you swept, including what came back empty.** A surface
+with no row is unexamined, never clean. Outcome values: `CLEAR` (name the
+evidence file), `RULED OUT` / `N/A` (give the reason), `FOLLOW-UP`. A `CLEAR`
+on a fuzzable surface must cite the artifact that earned it — the wordlist, the
+entries tested, the hit count. "Looked at it" is not `CLEAR`.
 
 ## The loop
 
