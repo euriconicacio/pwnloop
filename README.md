@@ -10,14 +10,14 @@
 │  dP                                                dP        │
 │                                                              │
 │  by Eurico Nicacio (h3llh0und)                               │
-│  autonomous lab engagement loop: one host or a network       │
+│  an autonomous offensive engagement loop                     │
 └──────────────────────────────────────────────────────────────┘
 ```
 
 [![release](https://img.shields.io/github/v/release/euriconicacio/pwnloop?label=version&color=e06c5a)](https://github.com/euriconicacio/pwnloop/releases)
 [![license](https://img.shields.io/github/license/euriconicacio/pwnloop?color=8a8a8a)](LICENSE)
 
-An autonomous lab engagement kit for Claude Code: a disposable Kali container,
+An autonomous offensive engagement kit for Claude Code: a disposable Kali container,
 the skills that drive it, and slash commands that turn "here is an IP" into a
 full recon → foothold → privilege-escalation → cleanup → report run you can
 watch happen.
