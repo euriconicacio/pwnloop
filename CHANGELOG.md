@@ -20,6 +20,32 @@ Engagements are expected to change the methodology (see `memory/patterns.md`),
 so minor releases are the normal cadence. An entry that says only "ran a box"
 does not belong here — what belongs is what the run *changed*.
 
+## [1.26.0] — 2026-12-02
+
+Negative knowledge enters the ledger. The engagement loop now records what it
+*examined and ruled out*, not only what it found, and it is stricter about what
+counts as proven.
+
+- **Coverage ledger** (`SKILL.md`): a new `## Coverage` section in the
+  `FINDINGS.md` template records each surface swept, including the empty ones,
+  as `CLEAR` / `RULED OUT` / `N/A` / `FOLLOW-UP`. The governing rule — "a
+  surface with no row is unexamined, never clean" — makes "enumeration
+  exhausted" an evidenced claim: the escalation predicate now requires the
+  standard surfaces to read `CLEAR`/`RULED OUT` with evidence before a run may
+  come back on the "no new leads" condition.
+- **Proof rigor** (`SKILL.md`): `CONFIRMED` now requires naming the evidence
+  file *and* the line that proves it; without the proving line a finding is a
+  `LEAD`. A new discipline rule — "argue the opposite before you commit a
+  verdict" (reachability, preconditions, reproducibility, scope, impact) —
+  gates both `CONFIRMED` and any `RULED OUT`/exhausted claim.
+- **References**: `recon.md` and `web.md` now point empty sweeps at the Coverage
+  table, so an unexamined port and a clean one no longer look alike.
+- **Naming**: the banner and README adopt the definition *"an autonomous
+  offensive engagement loop"*.
+
+No new write-ups and no new roots; the published metric is unchanged at 100
+rooted and 94 chains.
+
 ## [1.25.1] — 2026-11-21
 
 Documentation fix: record the confirmed difficulty rating of nine machines whose
