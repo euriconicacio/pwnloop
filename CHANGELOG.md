@@ -20,6 +20,39 @@ Engagements are expected to change the methodology (see `memory/patterns.md`),
 so minor releases are the normal cadence. An entry that says only "ran a box"
 does not belong here — what belongs is what the run *changed*.
 
+## [1.27.0] — 2026-12-03
+
+Five machines rooted since the milestone enter the count, and methodology
+write-backs land. The rooted-machines metric moves **100 → 105**; `chains` stays
+at **94**. The new roots are **BlockBlock** (published last cycle), **airsnacks**,
+**stream**, **management**, and **cohort**. The last four are **active / not yet
+retired**, so each is **named and counted but gets no published write-up** until it
+retires — the published-chain count is unchanged because none of the four is
+publishable.
+
+Methodology write-backs:
+
+- **`references/privesc-linux.md`** — a new class: *operating and cleaning up a
+  "root installs your package" privesc* (a sudo-able `dpkg`/`apt`, a
+  package-dropping cron, or a PackageKit/polkit path). Why a same-version
+  re-install no-ops the maintainer script (use an ever-increasing version); why
+  the install *is* the artifact (purge the package **and** delete the dropped
+  binary in one atomic final-root action, because re-winning root re-installs it);
+  why a setuid-root shell (`euid=0`, `ruid≠0`) is refused by `dpkg`'s real-uid
+  check (drop to a real `setuid(0)` first); and how not to DoS the install daemon
+  past systemd's start-limit. Also added: the auto-login GUI-session pivot via an
+  unauthenticated X server, the systemd `.path`-unit-watching-a-group-writable-file
+  class, and the sudo-rule-ending-in-`*` repeatable-scope override.
+- **`references/services.md`** — a Kerberos-realm hardening note
+  (`rdns`/`dns_canonicalize_hostname` behaviour, and re-firing once a step grants
+  the visibility it needs).
+- **`references/web.md`** — SQLi in a field a parser *stores but never reflects*
+  (audit/log writes built by string concatenation, confirmed via a stored sink),
+  and a triage for "the Java deserialization sink fires but nothing executes"
+  (separating transport encoding, gadget availability, and JVM reflection policy).
+
+This release was audited (`pwnloop audit`) before tagging.
+
 ## [1.26.0] — 2026-12-02
 
 Negative knowledge enters the ledger. The engagement loop now records what it
@@ -66,11 +99,11 @@ pending write-ups are published this cycle — **DoubleTake** and **BlockBlock**
 taking the index from **92 to 94 chains**, and the rooted-machines metric is
 reconciled to the ledger at **93 → 100**. The gap between 100 rooted and 94
 published is the held-back set: machines rooted but not published because they are
-not yet retired, were operator-assisted rather than a clean loop discovery, or are
-still awaiting a write-up (**alert**, **code**, **heal**, **linkvortex**,
-**nimbus**, **unrested**, and one still addressed-only). As always, steer and
-recognition notes live only in the gitignored engagement ledgers and never reach a
-published chain; this release was audited (`pwnloop audit`) before tagging.
+**not yet retired (still active)**, or are simply still awaiting a write-up
+(**alert**, **code**, **heal**, **linkvortex**, **nimbus**, **unrested**, and one
+still addressed-only). A machine that is not retired is **named and counted but
+never gets a published write-up**; this release was audited (`pwnloop audit`)
+before tagging.
 
 **BlockBlock** (Hard, Linux) is a clean loop discovery and produced a new reference
 class: an EVM dev-node app where the vulnerabilities are not in the crypto but in

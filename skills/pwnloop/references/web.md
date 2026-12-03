@@ -1206,3 +1206,46 @@ Three failure modes that read as "the XSS didn't work" when it did:
   (e.g. a Gitea **admin** bot on a 1.22.0 `javascript:`-description XSS,
   CVE-2024-6886) then reads private repos/pages *for* you — the win is the data
   it returns, not its cookie (which is usually `HttpOnly`).
+
+## SQLi in a field the parser stores but never reflects
+
+A parser/validator that strictly checks every field you can *see* in the
+response can still have an injectable field it only *persists*. The tell: the app
+rejects malformed input everywhere and reflects just one or two sanitised values,
+so nothing looks injectable — but each request is logged/audited to a table, and
+that write is built by string concatenation. The vulnerable field is typically a
+free-text / "notes" / "comment" / "individual use" field with no business
+meaning and the loosest validation. Method: put a single quote (and a `)` /
+comment) into **every** stored field, not only reflected ones, and watch for a
+reflected DB error, a `500`, or a timing change — a blind sink confirmed by a
+leaked error is still fully exploitable (error-based extraction, stacked queries
+on PostgreSQL/MySQL-multi). Don't conclude "validated" from the happy-path
+response alone. Fix to cite: parameterise the audit/log write.
+
+## Java deserialization: "the sink fires but nothing executes" triage
+
+When a confirmed deserialization sink (native `readObject`) appears to do nothing, separate the
+three independent failure causes before abandoning it — each needs a different fix:
+
+1. **Transport/encoding.** A framework parameter is often not plain base64. Call the application's
+   *own* encoder to produce the value (e.g. OpenAM/Jato `jato.clientSession` is HTTP64 =
+   deflate + URL-safe base64 via `com.iplanet.jato.util.Encoder.encodeHttp64`; call it from the
+   shipped jar). Plain base64 is accepted and silently discarded.
+2. **Gadget availability.** Read the *server-side exception* to classify each gadget:
+   library self-hardening (`UnsupportedOperationException` "serialization ... disabled" — CC 3.2.2
+   functors, groovy 2.4.x `MethodClosure`), class absent (`ClassNotFoundException`), class present
+   but wrong version (`InvalidClassException: local class incompatible` serialVersionUID — fix by
+   prepending the target's exact lib jar to ysoserial's classpath so it shadows the bundled copy),
+   or a name-based filter (`InvalidClassException: filter status: REJECTED`). A hardened library is
+   the library refusing, not a filter — enumerate the *whole* classpath for an un-hardened gadget
+   source (Apache Click, C3P0, etc.) rather than grinding the neutered ones.
+3. **JVM reflection policy (Java 17+).** Gadgets that reflect into JDK-internal classes
+   (`com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl`) are blocked on Java 16+ even
+   when the gadget chain is valid. Rebuild the TemplatesImpl gadget around **Xalan's own**
+   `org.apache.xalan.xsltc.trax.TemplatesImpl` (an ordinary classpath class when xalan is bundled)
+   — reflection on it is permitted, so the same Click/Beanutils-style chain works on any JVM.
+
+Confirm the sink actually fires **egress-independently of command execution** with a `JRMPClient`
+gadget (it opens an outbound RMI connection on deserialization regardless of any gadget library or
+JVM policy) and watch for the callback. A `sleep N` timing oracle is unreliable for exec-based
+gadgets because `Runtime.exec` is non-blocking and never delays the response.
